@@ -1,0 +1,21 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      # ставит Gradle сам, поэтому gradlew и gradle-wrapper.jar для этой сборки не нужны
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.8'
+      - run: gradle build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: realcold-jar
+          path: build/libs/*.jar
